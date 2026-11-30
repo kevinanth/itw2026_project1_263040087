@@ -1,66 +1,163 @@
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
 }
 
 body {
-  background: linear-gradient(to bottom right, #ecebeb, #818181);
+  background-color: #0a0a0c;
   min-height: 100vh;
-  background-attachment: fixed;
+  color: #f3f4f6;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  line-height: 1.6;
 }
 
 header {
-  background: linear-gradient(to bottom right, #ecebeb, #818181);
+  background: linear-gradient(135deg, rgba(12, 12, 12, 0.9), rgba(24, 26, 30, 0.9));
   width: 100%;
-  min-height: 70px;
-  padding: 15px 30px;
+  padding: 14px 5%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 15px;
+  margin-bottom: 32px;
+  border: 3px solid transparent;
+  border-image: linear-gradient(135deg, #2d3138, #e5e7eb, #6b7280, #f9fafb, #1f2329) 1;
 }
 
 .logo {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #474747;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
-  font-family: 'Cormorant Garamond', serif;
+}
+
+.logo img {
+  display: block;
+  height: 72px;
+  width: auto;
+  object-fit: contain;
 }
 
 nav ul {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
   list-style: none;
 }
 
 nav a {
-  background: linear-gradient(to bottom right, #b1b1b1, #373636);
-  color: #fff;
-  padding: 6px 14px;
-  border-radius: 5px;
+  background: linear-gradient(135deg, rgba(24, 26, 31, 0.78), rgba(6, 6, 6, 0.88));
+  color: #e5e7eb;
+  padding: 8px 16px;
   text-decoration: none;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: bold;
-  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 0.04em;
+  font-family: "Bodoni MT", Didot, "Didot LT STD", "Times New Roman", serif;
   display: inline-block;
-  transition: transform 0.3s ease;
+  border: 2px solid transparent;
+  border-image: linear-gradient(135deg, #374151, #f3f4f6, #6b7280, #ffffff, #1f2937) 1;
+  transition: transform 0.25s ease, color 0.25s ease, background 0.25s ease, border-image 0.25s ease;
 }
 
 nav a:hover {
-  transform: scale(1.1);
+  transform: scale(1.06);
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(38, 41, 48, 0.92), rgba(13, 14, 17, 0.96));
+  border-image: linear-gradient(135deg, #6b7280, #ffffff, #9ca3af, #ffffff, #374151) 1;
+}
+
+#hero {
+  background: linear-gradient(to bottom right, rgba(20, 22, 26, 0.82), rgba(6, 6, 6, 0.9));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  padding: 2.5rem 5%;
+  gap: 2rem;
+  border: 3px solid transparent;
+  border-image: linear-gradient(135deg, #a6a7a7, #e5e7eb, #6b7280, #f9fafb, #1f2329) 1;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 600px;
+}
+
+.hero-content .portofolio {
+  font-size: 40px;
+  transform: translateY(-90px);
+  color: #e5e7eb;
+}
+
+.hero-content h1 {
+  color: #ffffff;
+  font-size: clamp(1.7rem, 3.5vw, 3rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  margin-top: 0;
+  font-family: "Bodoni MT", Didot, "Didot LT STD", "Times New Roman", serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.hero-content p {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.hero-image {
+  flex: 0 0 300px;
+  max-width: 100%;
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid transparent;
+  border-image: linear-gradient(135deg, #2d3138, #e5e7eb, #6b7280, #f9fafb, #1f2329) 1;
+}
+
+@media (max-width: 768px) {
+  #hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 2rem 5%;
+    gap: 1.5rem;
+  }
+
+  .hero-image {
+    flex: none;
+    width: 220px;
+  }
+
+  .logo img {
+    height: 56px;
+  }
 }
 
 @media (max-width: 480px) {
   header {
-    padding: 25px 16px 15px 16px;
+    padding: 16px;
+  }
+
+  .logo img {
+    height: 48px;
   }
 
   nav {
     width: 100%;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 8px;
   }
 
   nav li {
@@ -72,5 +169,6 @@ nav a:hover {
     width: 100%;
     text-align: center;
     padding: 8px 4px;
+    font-size: 0.9rem;
   }
 }
